@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Barbu, engineering portfolio</title>
+<meta name="claude:search" content="Engineering portfolio website for Alexander Barbu, an aerospace engineering student. Opens on a photo of a model rocket static fire, then shows projects with photos, CAD, drawings, test charts and videos: a thrust vector control gimbal, a rover shield, a reaction wheel testbed, a rocket engine design and a research paper.">
+<meta name="description" content="Aerospace engineering student at UT Austin. Rockets, spacecraft control hardware and robotics, with photos, CAD and test results.">
+<meta property="og:title" content="Alexander Barbu, engineering portfolio">
+<meta property="og:image" content="https://alexander-barbu.github.io/media/static-fire.jpg">
+<style>
+/* Each project's background comes from its own hardware: flame, black PETG, gold printed wheel. */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--ink:#17201f;--paper:#fff;--flame:#d9480f;--shell:#25292b;--gold:#e3a53a;--sky:#b7cddc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)} h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 1em;max-width:66ch} a{color:inherit;text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+img,video{display:block;width:100%;height:auto} figure{margin:0} figcaption{font-size:14px;line-height:1.4;padding-top:8px}
+section{padding:clamp(56px,8vw,112px) 0} .in{width:min(1240px,100% - 40px);margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.facts{margin:18px 0 28px;font-size:16px} .facts b{font-weight:650}
+.fig{background:#fff;color:var(--ink);padding:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;min-height:min(94svh,56.2vw);background:var(--sky);display:flex}
+header>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
+header .in{position:relative;margin:0 auto;padding:clamp(24px,4vw,56px) 0}
+h1{font-size:clamp(38px,6.6vw,92px)} header p{font-size:clamp(17px,1.6vw,21px);max-width:36ch;margin:16px 0 20px}
+nav a{display:inline-block;padding:9px 0;margin-right:22px;font-weight:600}
+.cap{margin:0 auto;max-width:none;padding-top:10px;font-size:14px}
+@media(max-width:760px){header{min-height:86svh}}
+</style>
+<header>
+  <img src="media/static-fire.jpg" alt="Model rocket held in a wooden test stand during a static fire, orange exhaust hitting a metal deflector, trees and grey sky behind">
+  <div class="in">
+    <h1>Alexander Barbu</h1>
+    <p>Aerospace engineering student at UT Austin. I design, build and test rockets, attitude control hardware and robotics.</p>
+    <nav aria-label="Projects and contact">
+      <a href="#gimbal">Gimbal</a><a href="#shield">Rover shield</a><a href="#wheel">Reaction wheel</a><a href="#engine">Engine</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<p class="cap in">Static fire of my thrust-vectoring rocket on the stand I built for it, November 2026.</p>
+
+<section id="gimbal"><div class="in">
+  <div class="two">
+    <div>
+      <h2>Thrust vector control gimbal</h2>
+      <p class="facts"><b>Personal project</b>, June 2026 to present</p>
+      <p>A two-axis gimbal that steers a model rocket by tilting its motor, so it can correct its own pitch instead of relying only on fins.</p>
+      <p>An Arduino Nano ESP32 reads an MPU6050 IMU through a complementary filter and drives two MG90D servos with a PID loop. I took the gains from a Simulink model that uses the rocket's measured moment of inertia.</p>
+      <h3>What happened in testing</h3>
+      <p>Before the static fire, I tilted the rocket by hand to check the whole system. At 24° one way and 28° the other, the controller commanded the gimbal in the opposite direction, as it should.</p>
+      <p>On the static fire, the rocket stayed upright at first, then began to tilt. The controller commanded a correction, up to its full 30°, but the gimbal's pivot pins broke under the load, so it couldn't steer the rocket back.</p>
+      <h3>What comes next</h3>
+      <p>Replace the pins with stronger ones, reinforce the linkages, and force test the whole mount. Then repeat the static fire before any launch.</p>
+    </div>
+    <figure><img src="media/gimbal-assembly.jpg" alt="3D-printed avionics bay and gimbal with battery, wiring and servos, standing on a workbench" loading="lazy"><figcaption>Avionics bay above, gimbal and motor mount below. The electronics holder went through several printed versions to keep the pins reachable.</figcaption></figure>
+  </div>
+  <div class="cadrow">
+    <figure><img src="media/gimbal-cad.jpg" alt="CAD model of the gimbal and electronics bay inside a transparent body tube" loading="lazy"><figcaption>Gimbal and bay in Onshape</figcaption></figure>
+    <figure><img src="media/rocket-cad.jpg" alt="CAD model of the full rocket with the gimbal at its base" loading="lazy"><figcaption>Full rocket</figcaption></figure>
+    <figure class="plot"><img src="media/tvc-bench-log.jpg" alt="MATLAB plots from the hand-tilt check. Pitch swings to minus 24 and plus 28 degrees while the gimbal command moves the opposite way" loading="lazy"><figcaption>Hand-tilt check in MATLAB: logged pitch (top) and gimbal command (bottom)</figcaption></figure>
+    <figure class="plot"><img src="media/tvc-fire-log.jpg" alt="MATLAB plots from the static fire. Pitch jumps past 70 degrees near 30 seconds and the gimbal command holds at its 30 degree limit" loading="lazy"><figcaption>Static fire: pitch jumps as the rocket tips, and the command holds at its 30° limit</figcaption></figure>
+  </div>
+</div></section>
+<style>
+.cadrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,3fr) minmax(0,3fr);gap:20px;margin-top:clamp(28px,4vw,56px)}
+.cadrow img{height:clamp(300px,38vw,480px);object-fit:cover}.cadrow .plot img{object-fit:contain;background:#212121}
+@media(max-width:860px){.cadrow{grid-template-columns:repeat(2,minmax(0,1fr))}.cadrow .plot{grid-column:1/-1}.cadrow .plot img{height:auto}}
+</style>
+
+<style>
+#shield{background:var(--shell);color:#f3f1ec}
+.nums{display:flex;flex-wrap:wrap;gap:20px 56px;margin:clamp(28px,4vw,52px) 0;padding:0;list-style:none}
+.nums li{flex:none;width:min(100%,300px);line-height:1.35}.nums strong{display:block;white-space:nowrap;font-size:clamp(36px,5vw,60px);font-stretch:118%;font-weight:750;line-height:1.1}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}.vids iframe{display:block;width:100%;aspect-ratio:4/3;border:0;background:#000}
+@media(max-width:600px){.vids{grid-template-columns:minmax(0,1fr)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.trio img{height:clamp(240px,28vw,360px);object-fit:cover}.trio .plot{object-fit:contain;background:#fff}
+@media(max-width:700px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:last-child{grid-column:1/-1}}
+</style>
+<section id="shield"><div class="in">
+  <div class="two">
+    <div><h2>Armor-DILO rover shield</h2><p class="facts"><b>Freshman Research Initiative, team of 4</b>, August to November 2026</p></div>
+    <div><p>Rovers need their radiators exposed to shed heat, but dust and debris can damage them. This shield stays open until a camera sees something coming, then pulls four overlapping shells closed.</p>
+    <p>A Raspberry Pi 5 watches the camera feed and estimates time to contact. When it triggers, one motor turns the lead shell. A pin on each shell rides a curved slot in the next, reaches the end, and pulls that shell along. I worked on the shield design, the testbed, integration and testing.</p>
+    <h3>What we learned</h3>
+    <p>All eight misses were objects detected with less than 0.25 s left, so earlier detection is the next step. By the end of <a href="https://drive.google.com/file/d/1vcqV77uxnMFTmv0zQtqe3EsEgI1ib7VY/view" target="_blank" rel="noopener">dust testing</a>, dust packed between the shells and stopped them closing, so the next version needs a surface that works with less lubricant.</p></div>
+  </div>
+  <ul class="nums"><li><strong>0.23 s</strong>average time to close</li><li><strong>20 of 28</strong>trials closed before predicted contact</li><li><strong>95%</strong>less dust collected at 45 mph, and 91% less at 95 mph</li></ul>
+  <div class="vids">
+    <figure><a class="drive" data-id="1Alrz9Ol39ESxN-jqzzMrdtRxPI6bPLOh" href="https://drive.google.com/file/d/1Alrz9Ol39ESxN-jqzzMrdtRxPI6bPLOh/view" target="_blank" rel="noopener"><img src="media/poster-reaction.jpg" alt="Play video: Reaction test: an object is tossed at the camera" width="900" height="675" loading="lazy"></a><figcaption>Reaction test: an object is tossed at the camera</figcaption></figure>
+    <figure><a class="drive" data-id="1HiT0bqpkAoqz6mX32K84tSuk4nS0yF-l" href="https://drive.google.com/file/d/1HiT0bqpkAoqz6mX32K84tSuk4nS0yF-l/view" target="_blank" rel="noopener"><img src="media/poster-hardware.jpg" alt="Play video: Hardware demo" width="900" height="675" loading="lazy"></a><figcaption>Hardware demo</figcaption></figure>
+  </div>
+  <div class="trio">
+    <figure><img src="media/shield-closed.jpg" alt="Black domed shield closed, dusty, on concrete" loading="lazy"><figcaption>Closed, after dust testing</figcaption></figure>
+    <figure><img src="media/shield-open.jpg" alt="Shield open, showing the Raspberry Pi, camera, motor driver and wiring inside" loading="lazy"><figcaption>Open, with the Pi, camera and motor driver</figcaption></figure>
+    <figure><img class="plot" src="media/shield-timing.jpg" alt="Scatter plot of shield close time against estimated time to contact for 28 trials. 20 closed in time and 8 closed too late" loading="lazy"><figcaption>Closing time against estimated time to contact</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#wheel{background:var(--gold)}
+#wheel .lead{max-height:620px;object-fit:cover;object-position:50% 40%}
+.draw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:20px;margin-top:clamp(28px,4vw,56px)}
+.draw img{height:clamp(150px,18vw,220px);object-fit:contain}.draw .clip{grid-row:span 2}.draw .clip video{height:auto;max-height:none}
+.draw .wide{grid-column:2/-1}.draw .wide img{height:clamp(200px,22vw,280px)}.draw .fig figcaption{border-top:1px solid #ccc;margin-top:10px}
+@media(max-width:860px){.draw{grid-template-columns:minmax(0,1fr)}.draw .wide{grid-column:auto}.draw img,.draw .wide img{height:auto}.draw .clip video{max-height:70vh;object-fit:cover}}
+</style>
+<section id="wheel"><div class="in">
+  <div class="two">
+    <figure><img class="lead" src="media/reaction-wheel.jpg" alt="Reaction wheel testbed with a gold printed wheel on top of an electronics platform and blue base" loading="lazy"></figure>
+    <div>
+      <h2>Reaction wheel testbed</h2>
+      <p class="facts"><b>Freshman Research Initiative, team of 3</b>, January to April 2026</p>
+      <p>Spacecraft can turn without thrusters by spinning a wheel one way so the body turns the other. We built a single-axis platform that does the same on a bench.</p>
+      <p>A Raspberry Pi 5 runs PID control in Python using IMU and motor encoder feedback. A camera mode tracks a tennis ball and turns the platform to follow it.</p>
+      <p>After being pushed, the platform came back to rest in repeated trials. The camera held on a still target and followed a moving one in real time.</p>
+      <h3>Problems we fixed</h3>
+      <p>The first wheel was too light and hit its speed limit, so we added screws and nuts around it for more inertia. When the motor stopped responding, we tested each component alone until we found the faulty wires and parts.</p>
+    </div>
+  </div>
+  <div class="draw">
+    <figure class="clip"><video src="media/reaction-wheel.mp4" poster="media/poster-wheel.jpg" width="720" height="1280" controls muted loop playsinline preload="metadata" aria-label="Reaction wheel spinning on top of the electronics platform"></video><figcaption>Our team tuning and testing the PID control</figcaption></figure>
+    <figure class="fig"><img src="media/reaction-wheel-cad.png" alt="Onshape assembly of the testbed" loading="lazy"><figcaption>Full assembly in Onshape</figcaption></figure>
+    <figure class="fig"><img src="media/reaction-wheel-wiring.png" alt="Wiring diagram linking battery, fuse, switch, H-bridge, motor, Raspberry Pi 5, IMU and encoder" loading="lazy"><figcaption>Wiring diagram</figcaption></figure>
+    <figure class="fig wide"><img src="media/drawing-shaft-holder.png" alt="Dimensioned drawing of the fixed shaft holder" loading="lazy"><figcaption>My drawing of the fixed shaft holder, 3D-printed in PETG</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.why{margin:clamp(36px,5vw,64px) 0 16px;font-size:24px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}.cea{border:1px solid #c9cfce;padding:10px;max-height:430px;object-fit:contain}.cmp{max-width:860px}.cmp thead th{font-weight:650}.cmp th:not(:first-child){text-align:right;padding-left:16px}.rpa{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}.rpa figcaption{font-size:16px;line-height:1.5}.plan{margin-top:clamp(28px,4vw,48px)}td{padding-left:16px}
+@media(max-width:860px){.three,.rpa{grid-template-columns:minmax(0,1fr)}}
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 0;border-bottom:1px solid #c9cfce;font-weight:400}td{text-align:right;font-weight:650}caption{text-align:left;font-weight:650;padding-bottom:8px}
+</style>
+<section id="engine"><div class="in">
+  <div class="two">
+  <div>
+    <h2>Bipropellant rocket engine</h2>
+    <p class="facts"><b>Personal project, in design</b>, November 2026 to present</p>
+    <p>A small pressure-fed engine that I plan to machine myself in UT Austin's student shops and static fire. It's designed for 220 N of thrust for 5 seconds at 250 psia. I'm adapting the injector from Half Cat Rocketry's open-source Mojave Sphinx guidebook.</p>
+    <div class="eng">
+      <figure><img src="media/engine-section.jpg" alt="CAD cross-section of the engine showing the top propellant inlet, side inlet, injector plate with internal passages and seal grooves, and cylindrical chamber" loading="lazy"><figcaption>Section view of the injector plate and combustion chamber</figcaption></figure>
+      <figure><img src="media/engine-exterior.jpg" alt="CAD exterior view of the cylindrical chamber with brass fittings on the top and side" loading="lazy"><figcaption>Exterior, with the two propellant fittings</figcaption></figure>
+    </div>
+  </div>
+  <div>
+    <h3>Choosing the fuel</h3>
+    <p>I compared ethanol in Rocket Propulsion Analysis (RPA) with isopropyl alcohol in NASA CEA, both burned with nitrous oxide. Ideal specific impulse came out at 214.6 s and 221.1 s. Most of that gap comes from how each run treats the nitrous oxide, liquid in RPA and gas in CEA, so I chose isopropyl alcohol because it's cheap and easy to get.</p>
+    <h3>Handling the heat</h3>
+    <p>By my estimate, even a copper throat would pass its melting point during the burn, so the throat will be a graphite insert. The chamber is thick steel that soaks up the heat.</p>
+    <h3>What comes next</h3>
+    <p>The chamber and injector plate are modeled in Onshape. The scrintle injector and nozzle are next, then water-flow, pressure and igniter tests. Nothing has been machined or fired yet, and I won't fire until the site is approved and an experienced person has reviewed the procedure.</p>
+  </div>
+  </div>
+  <div class="rpa">
+    <figure><img src="media/rpa-chamber-size.png" alt="RPA screenshot with a chamber and nozzle outline and calculated dimensions, including an 11.01 mm throat and 19.08 mm exit" loading="lazy"><figcaption>Chamber and nozzle sizing for ethanol in RPA. Its 11.0 mm throat is close to the 11.2 mm I calculated for isopropyl alcohol. The chamber has since been widened to 38.1 mm.</figcaption></figure>
+    <figure><img class="cea" src="media/cea-ipa.png" alt="NASA CEA output for isopropyl alcohol and nitrous oxide at 250 psia and a mixture ratio of 4.5" loading="lazy"><figcaption>Isopropyl alcohol in NASA CEA. The first exit column is the design point.</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="background:var(--sky)"><div class="in two">
+  <div><h2>Nuclear propulsion for Mars</h2>
+    <h3 style="margin-top:28px">Total safety score for each design</h3>
+    <ol class="rank">
+      <li class=top><span>A. C. Clarke</span><i style="width:100.0%"></i><b>7.00</b></li>
+      <li><span>Copernicus</span><i style="width:96.4%"></i><b>6.75</b></li>
+      <li><span>Lee Mason concept</span><i style="width:92.9%"></i><b>6.50</b></li>
+      <li><span>Nuklon TEM</span><i style="width:92.9%"></i><b>6.50</b></li>
+      <li><span>John Slough concept</span><i style="width:89.3%"></i><b>6.25</b></li>
+      <li><span>H. C. Yukawa</span><i style="width:85.7%"></i><b>6.00</b></li>
+      <li><span>Pulsar</span><i style="width:78.6%"></i><b>5.50</b></li>
+      <li><span>Project RocketRoll</span><i style="width:75.0%"></i><b>5.25</b></li>
+    </ol></div>
+  <div><p class="facts" style="margin-top:0"><b>Lumiere research paper</b>, June to August 2024</p>
+  <p>I compared the safety of eight nuclear propulsion spacecraft designs for crewed Mars missions, scoring each on radiation protection, heat rejection and emergency planning. The A. C. Clarke design scored highest.</p>
+  <p>Published in the National High School Journal of Science and mentored by a Georgia Tech PhD.</p>
+  <p class="links"><a href="https://docs.google.com/document/d/1MdKBnRUviKBfdyTjDcREGvzKtpqcQZVRhjXmQP4x4zo/preview" target="_blank" rel="noopener">Read my manuscript</a> <a href="https://docs.google.com/document/d/1MdKBnRUviKBfdyTjDcREGvzKtpqcQZVRhjXmQP4x4zo/export?format=pdf" target="_blank" rel="noopener">Download it as a PDF</a></p></div>
+</div></section>
+
+<style>.rank{list-style:none;margin:10px 0 0;padding:0}.rank li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:5px 0;font-size:16px}.rank i{display:block;height:18px;background:#5d7c90}.rank b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.rank .top{font-weight:700}.rank .top i{background:var(--flame)}
+@media(max-width:480px){.rank li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em;font-size:15px}}
+.links a{display:inline-block;padding:8px 0;margin-right:24px;font-weight:600}#contact{background:var(--ink);color:#fff;padding:clamp(48px,6vw,80px) 0}#contact p a{display:inline-block;padding:8px 0;font-size:clamp(18px,2.2vw,26px);overflow-wrap:anywhere}</style>
+<footer id="contact"><div class="in two">
+  <div><h2>Contact</h2><p style="margin-top:16px">B.S. Aerospace Engineering, minor in Robotics<br>The University of Texas at Austin, class of 2029</p></div>
+  <p><a href="mailto:abarbu2007@gmail.com">abarbu2007@gmail.com</a><br><a href="https://www.linkedin.com/in/alexander-lewis-barbu/">linkedin.com/in/alexander-lewis-barbu</a></p>
+</div></footer>
+
+<style>video{background:#000;max-height:640px}</style>
+<script>
+{
+  // Drive videos play in place on the site. Inside Claude's preview they open in a new tab instead.
+  if (!/claude/.test(location.hostname) && window.top === window)
+    for (const a of document.querySelectorAll('.drive')) a.onclick = e => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://drive.google.com/file/d/' + a.dataset.id + '/preview';
+      f.title = a.firstElementChild.alt; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+      a.replaceWith(f); f.focus();
+    };
+}
+</script>
+</body>
+</html>
